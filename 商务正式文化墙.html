@@ -1,0 +1,987 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>商务正式风格企业文化墙设计提示词生成器</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    :root {
+      --primary: #1a3a52;
+      --primary-light: #2d5a7b;
+      --primary-dark: #0f2435;
+      --accent: #d4af37;
+      --success: #708090;
+      --warning: #c0a080;
+      --danger: #a9a9a9;
+      --bg-dark: #f7f5f2;
+      --bg-card: #faf8f6;
+      --bg-item: #fdfcfb;
+      --text-primary: #1a1a1a;
+      --text-secondary: #555555;
+      --border: rgba(26, 58, 82, 0.15);
+    }
+
+    html, body {
+      height: 100%;
+    }
+
+    body {
+      font-family: "Microsoft YaHei", "思源黑体", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: linear-gradient(135deg, #f7f5f2 0%, #fdfcfb 50%, #f7f5f2 100%);
+      background-attachment: fixed;
+      color: var(--text-primary);
+      padding: 20px 0 100px;
+      position: relative;
+    }
+
+    body::before {
+      content: '';
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: radial-gradient(circle at 20% 50%, rgba(26, 58, 82, 0.08) 0%, transparent 50%);
+      pointer-events: none;
+      z-index: -1;
+    }
+
+    .header {
+      text-align: center;
+      padding: 48px 20px 32px;
+    }
+
+    .header h1 {
+      font-size: clamp(24px, 6vw, 36px);
+      font-weight: 700;
+      margin-bottom: 12px;
+      background: linear-gradient(135deg, #1a3a52 0%, #d4af37 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      letter-spacing: -0.5px;
+    }
+
+    .header .subtitle {
+      font-size: 14px;
+      color: var(--text-secondary);
+      line-height: 1.6;
+    }
+
+    .header .feature-badge {
+      display: inline-block;
+      background: rgba(26, 58, 82, 0.1);
+      border: 1px solid rgba(26, 58, 82, 0.25);
+      color: #1a3a52;
+      padding: 6px 12px;
+      border-radius: 4px;
+      font-size: 12px;
+      margin-top: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      font-weight: 600;
+    }
+
+    .input-section {
+      max-width: 920px;
+      margin: 0 auto 32px;
+      padding: 0 20px;
+    }
+
+    .input-wrap {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      padding: 28px;
+      backdrop-filter: blur(10px);
+      box-shadow: 0 8px 24px rgba(26, 58, 82, 0.1);
+      transition: all 0.3s ease;
+    }
+
+    .input-wrap:hover {
+      border-color: rgba(26, 58, 82, 0.25);
+      box-shadow: 0 12px 32px rgba(26, 58, 82, 0.15);
+    }
+
+    .input-group {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 16px;
+      margin-bottom: 16px;
+    }
+
+    .form-control {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .form-label {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-secondary);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .input-box,
+    .input-textarea {
+      padding: 13px 16px;
+      font-size: 15px;
+      border-radius: 4px;
+      border: 1px solid var(--border);
+      background: rgba(247, 245, 242, 0.5);
+      color: var(--text-primary);
+      font-family: inherit;
+      transition: all 0.3s ease;
+    }
+
+    .input-box:focus,
+    .input-textarea:focus {
+      outline: none;
+      border-color: rgba(26, 58, 82, 0.35);
+      background: rgba(253, 252, 251, 1);
+      box-shadow: 0 0 0 2px rgba(26, 58, 82, 0.1);
+    }
+
+    .input-textarea {
+      min-height: 120px;
+      resize: vertical;
+      max-height: 300px;
+      line-height: 1.6;
+    }
+
+    .char-count {
+      font-size: 12px;
+      color: var(--text-secondary);
+      text-align: right;
+      margin-top: 4px;
+    }
+
+    .button-group {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 12px;
+      margin-top: 20px;
+    }
+
+    @media (max-width: 640px) {
+      .button-group {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .btn {
+      padding: 14px 24px;
+      font-size: 15px;
+      font-weight: 600;
+      border: none;
+      border-radius: 4px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      font-family: inherit;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #1a3a52 0%, #2d5a7b 100%);
+      color: white;
+      width: 100%;
+      box-shadow: 0 8px 20px rgba(26, 58, 82, 0.3);
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 28px rgba(26, 58, 82, 0.4);
+    }
+
+    .btn-primary:active:not(:disabled) {
+      transform: translateY(0);
+    }
+
+    .btn-secondary {
+      background: rgba(26, 58, 82, 0.1);
+      color: #1a3a52;
+      border: 1px solid rgba(26, 58, 82, 0.25);
+      padding: 12px 16px;
+      font-size: 14px;
+    }
+
+    .btn-secondary:hover {
+      background: rgba(26, 58, 82, 0.2);
+    }
+
+    .btn:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    .spinner {
+      display: inline-block;
+      width: 16px;
+      height: 16px;
+      border: 2px solid rgba(26, 26, 26, 0.3);
+      border-top-color: #1a1a1a;
+      border-radius: 50%;
+      animation: spin 0.8s linear infinite;
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    .result-section {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    .result-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 24px;
+      padding: 0 4px;
+    }
+
+    .result-title {
+      font-size: 20px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      background: linear-gradient(135deg, #1a3a52 0%, #d4af37 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .result-count {
+      background: rgba(26, 58, 82, 0.1);
+      border: 1px solid rgba(26, 58, 82, 0.25);
+      color: #1a3a52;
+      padding: 6px 16px;
+      border-radius: 4px;
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    .result-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+
+    .result-item {
+      background: var(--bg-item);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      padding: 20px;
+      transition: all 0.3s ease;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .result-item::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, transparent, #1a3a52, transparent);
+      opacity: 0;
+      transition: opacity 0.3s;
+    }
+
+    .result-item:hover {
+      border-color: rgba(26, 58, 82, 0.25);
+      background: rgba(253, 252, 251, 1);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba(26, 58, 82, 0.12);
+    }
+
+    .result-item:hover::before {
+      opacity: 1;
+    }
+
+    .result-number {
+      font-size: 11px;
+      font-weight: 800;
+      color: #1a3a52;
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+    }
+
+    .result-text {
+      font-size: 14px;
+      line-height: 1.8;
+      color: var(--text-primary);
+      word-break: break-word;
+      overflow-wrap: break-word;
+      min-height: 140px;
+      padding: 14px;
+      background: rgba(247, 245, 242, 0.3);
+      border-radius: 4px;
+      cursor: text;
+      user-select: text;
+      transition: all 0.3s;
+    }
+
+    .result-text:hover {
+      background: rgba(26, 58, 82, 0.05);
+    }
+
+    .result-actions {
+      display: flex;
+      gap: 8px;
+      justify-self: end;
+      margin-top: 8px;
+    }
+
+    .btn-copy,
+    .btn-delete {
+      flex: 1;
+      padding: 9px 12px;
+      font-size: 12px;
+      font-weight: 600;
+      border: 1px solid rgba(26, 58, 82, 0.25);
+      background: rgba(26, 58, 82, 0.1);
+      color: #1a3a52;
+      border-radius: 4px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      font-family: inherit;
+    }
+
+    .btn-copy:hover {
+      background: rgba(26, 58, 82, 0.2);
+      border-color: rgba(26, 58, 82, 0.4);
+    }
+
+    .btn-copy.copied {
+      background: rgba(212, 175, 55, 0.2);
+      color: #d4af37;
+      border-color: rgba(212, 175, 55, 0.4);
+    }
+
+    .btn-delete {
+      background: rgba(169, 169, 169, 0.1);
+      color: #a9a9a9;
+      border-color: rgba(169, 169, 169, 0.2);
+    }
+
+    .btn-delete:hover {
+      background: rgba(169, 169, 169, 0.2);
+      border-color: rgba(169, 169, 169, 0.4);
+    }
+
+    .batch-actions {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 12px;
+      margin-top: 32px;
+      padding-top: 24px;
+      border-top: 1px solid var(--border);
+    }
+
+    .btn-batch {
+      padding: 12px 20px;
+      font-size: 14px;
+      font-weight: 600;
+      border-radius: 4px;
+      border: 1px solid rgba(26, 58, 82, 0.25);
+      background: rgba(26, 58, 82, 0.1);
+      color: #1a3a52;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      font-family: inherit;
+    }
+
+    .btn-batch:hover {
+      background: rgba(26, 58, 82, 0.2);
+      border-color: rgba(26, 58, 82, 0.4);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 16px rgba(26, 58, 82, 0.15);
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: var(--bg-card);
+      color: var(--text-primary);
+      padding: 14px 20px;
+      border-radius: 4px;
+      border: 1px solid rgba(26, 58, 82, 0.25);
+      border-left: 3px solid #1a3a52;
+      box-shadow: 0 8px 24px rgba(26, 58, 82, 0.15);
+      animation: slideIn 0.3s ease-out;
+      z-index: 1000;
+      max-width: 400px;
+    }
+
+    .toast.error {
+      border-left-color: #a9a9a9;
+      border-color: rgba(169, 169, 169, 0.25);
+    }
+
+    .toast.warning {
+      border-left-color: #c0a080;
+      border-color: rgba(192, 160, 128, 0.25);
+    }
+
+    @keyframes slideIn {
+      from {
+        transform: translateX(420px);
+        opacity: 0;
+      }
+      to {
+        transform: translateX(0);
+        opacity: 1;
+      }
+    }
+
+    @keyframes slideOut {
+      to {
+        transform: translateX(420px);
+        opacity: 0;
+      }
+    }
+
+    .toast.hide {
+      animation: slideOut 0.3s ease-out forwards;
+    }
+
+    #copyBuffer {
+      position: absolute;
+      left: -9999px;
+      top: -9999px;
+    }
+
+    @media (max-width: 640px) {
+      .result-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 12px;
+      }
+
+      .toast {
+        right: 12px;
+        left: 12px;
+        bottom: 12px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <textarea id="copyBuffer"></textarea>
+
+  <div class="header">
+    <h1>商务正式 · 企业文化墙设计提示词生成器</h1>
+    <p class="subtitle">融合专业形象、企业实力、国际视野的沉稳商务风格文化墙设计</p>
+    <div class="feature-badge">✓ 20组独特方案 | 商务级提示词 | 可完全施工</div>
+  </div>
+
+  <div class="input-section">
+    <div class="input-wrap">
+      <div class="input-group">
+        <div class="form-control">
+          <label class="form-label" for="industryInput">企业行业</label>
+          <input
+            id="industryInput"
+            class="input-box"
+            type="text"
+            placeholder="例如：金融机构、律师事务所、咨询公司、跨国企业、上市公司"
+            maxlength="100"
+          />
+        </div>
+
+        <div class="form-control">
+          <label class="form-label" for="themeInput">文化墙主题</label>
+          <input
+            id="themeInput"
+            class="input-box"
+            type="text"
+            placeholder="例如：企业使命、发展愿景、核心价值观、专业形象、国际视野"
+            maxlength="100"
+          />
+        </div>
+      </div>
+
+      <div class="form-control">
+        <label class="form-label" for="contentInput">内文内容</label>
+        <textarea
+          id="contentInput"
+          class="input-textarea"
+          placeholder="输入文化墙内容（使命、愿景、价值观、经营理念、荣誉资质、国际布局等）"
+          maxlength="500"
+        ></textarea>
+        <div class="char-count">
+          <span id="charCount">0</span> / 500 字符
+        </div>
+      </div>
+
+      <div class="button-group">
+        <button id="generateBtn" class="btn btn-primary" onclick="app.generate()">
+          <span>📊</span> 生成20组提示词
+        </button>
+        <button id="clearBtn" class="btn btn-secondary" onclick="app.clear()" style="display:none;">
+          清除
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <div class="result-section">
+    <div id="resultWrap"></div>
+  </div>
+
+  <script>
+    // ===== 商务正式风格企业文化墙设计配置（完整版） =====
+    const designConfigs = {
+      layoutStyles: [
+        "采用上下对称的庄重分层布局，企业名称与标识置于上方形成绝对视觉焦点与权力象征、商务权威，中层为企业使命与核心价值观的深度理性呈现，下层为经营理念与荣誉展示的完整体系，强调沉稳有序、理性秩序与专业权威的完美融合",
+        "运用左右对称的绝对平衡商务布局，左侧为企业标识与品牌形象的权力呈现，右侧为核心理念与发展愿景的战略展示，通过竖向分割线强调秩序、理性、专业与商务权力度",
+        "融合竖向线性引导的严谨理性布局，信息从上到下按企业战略逻辑清晰展现，营造高度清晰有序、沉稳庄重、高级沉着的专业商务视觉体验与权力呈现",
+        "采用中心焦点的企业权力绝对布局，企业标识与名称居中突出形成绝对视觉重心与权力象征，周围内容精准环绕展开，强调企业的核心地位、市场领导与权威形象",
+        "运用上重下轻的权重等级布局，企业使命与价值观位于上方形成视觉重心与战略焦点，具体业务与成就轻量专业呈现下方，强调战略性理念与长期价值",
+        "融合分块独立的精致模块化布局，内容分为清晰独立的专业区块，各块通过色彩与灯光精准关联统一，体现企业的系统性、管理规范与整体实力",
+        "采用对角线的沉稳理性动势布局，信息沿对角线流动展现，增加视觉的流动感与动态，同时保持商务的庄重、理性与权力气质",
+        "运用环绕式的企业聚焦权力布局，核心企业理念为中心，相关内容精准环绕展开形成生态，形成完整的企业生态、价值体系与市场地位",
+        "融合阶梯式的递进权力布局，内容按阶梯逐步上升展示，象征企业的持续发展、战略升级、竞争力上升与市场领导地位",
+        "采用网格式的精确秩序布局，所有元素按精确网格坐标排列，体现企业的数据理性、管理规范、科学决策与专业标准",
+        "运用无限循环的永恒企业布局，信息形成闭环结构，象征企业的持续发展、循环进步、长期战略视野与可持续竞争力",
+        "融合对称打破的高级动感布局，基本对称但局部高级突破，强调企业的创新实力、非凡竞争优势与战略突破",
+        "采用竖向强调的权力气质布局，竖向排列为主导方向，强调企业的挺拔气质、领导地位、国际形象与商务权威",
+        "运用对开展示的高级平衡布局，左右两侧独立呈现企业信息，形成视觉对话、对比与完整的商务战略表达",
+        "融合三段式的完整企业布局，上中下三段清晰展现理念、实力、成就，体现企业的完整价值、战略体系与市场地位",
+        "采用流线型的商务沉稳布局，信息排列如流线般顺畅精准，强调企业的运营效率、战略连贯与执行能力",
+        "运用金字塔式的权力等级布局，核心信息顶端占据最高权力位置，逐层展开业务、成就与市场，强调企业的权力结构",
+        "融合树形分枝的企业生态布局，主干为企业使命，分枝为业务、价值与成就，体现完整的企业生态系统与价值链",
+        "采用扇形放射的影响力布局，核心企业向外放射展开，象征企业的市场影响力、全球辐射与国际竞争力",
+        "运用水流渐进的流畅沉稳布局，信息排列如水流般自然流动，展现企业的动态发展、持续创新、战略演进与永葆活力"
+      ],
+
+      businessElements: [
+        "运用理性几何与精准线条的精确组合，展现企业的严谨管理、科学决策、数据驱动的商务理性与专业特征",
+        "采用企业标志与品牌符号的绝对强化，突出企业标识的视觉权力、品牌价值与视觉识别的权力彰显",
+        "融合国际符号与全球商务标准，强调企业的国际视野、全球布局、跨国运营与国际竞争力的完整体现",
+        "运用数据表现与成长曲线的可视化，展现企业的成长轨迹、业绩成就、市场地位与竞争优势的量化表现",
+        "采用荣誉徽章与资质认证的权力展示，展现企业的专业资质、行业认可、权威认证与市场地位的权威性",
+        "融合团队形象与人才优势的组织力，展现企业的人才聚集、团队协作、领导力与组织竞争力的人文价值",
+        "运用产品与服务体系的完整呈现，展现企业的业务多元、产品创新、服务范围与解决方案的完整力量",
+        "采用时间线与发展轨迹的历史沉淀，展现企业的历史积累、战略演进、持续创新与长期竞争力的历史沉淀",
+        "融合地域分布与全球版图的战略视野，展现企业的国际布局、市场覆盖、全球运营与国际竞争的战略视野",
+        "运用关键指标与业绩数据的专业表现，展现企业的量化成就、市场领导、财务实力与投资者信任的数据支撑",
+        "采用价值观象征与理念表达的精神追求，展现企业的精神追求、文化内涵、社会责任与理想主义的理想力",
+        "融合战略方向与发展目标的未来规划，展现企业的战略清晰、目标明确、路径明确与远大抱负的远见卓识",
+        "运用合作伙伴与生态伙伴的联盟体系，展现企业的合作广泛、生态完整、战略联盟与合作网络的生态构建",
+        "采用创新成果与技术突破的竞争优势，展现企业的研发实力、技术领先、创新驱动与持续进步的竞争优势",
+        "融合社会责任与可持续发展的企业担当，展现企业的社会担当、环保理念、可持续发展与长期价值创造",
+        "运用企业文化与核心价值的精神力，展现企业的文化底蕴、价值观念、组织魅力与精神力的组织力",
+        "采用市场地位与竞争优势的领导力，展现企业的行业领导、市场占有、竞争护城河与市场力的市场力",
+        "融合客户信任与品牌口碑的信任资产，展现企业的客户认可、品牌价值、信誉积累与信任资产的信任力",
+        "运用可视化分析与战略图表的管理科学，展现企业的策略清晰、目标量化、执行有力与管理科学的科学性",
+        "采用完整商业生态的系统表现，展现企业从战略到执行、从理念到成果、从价值到实现的完整价值链"
+      ],
+
+      colorPalettes: [
+        "采用深空蓝与珍珠白的经典商务权力搭配，融合香槟金精准点缀，展现权威、专业、高端品质与国际范的完整融合",
+        "以高级灰为主调，配合深空蓝与珍珠白的精确组合，营造沉稳理性、专业冷静、可信赖的商务气质与权威信任感",
+        "运用墨黑与高级灰的深沉权力搭配，强调企业的沉着稳定、专业理性与绝对商务权威形象",
+        "采用深海蓝与香槟金的豪华高端搭配，展现企业的高端品质、国际视野、权力象征与市场地位",
+        "融合米色与深空蓝的温冷权力搭配，营造专业冷静与人文温度、理性权力与温暖信任的完美结合",
+        "运用珍珠白为主调，配合深空蓝与高级灰的精准点缀，展现清晰专业、高级品质与权威形象",
+        "采用香槟金与深空蓝的绝对豪华搭配，展现奢华专业、高端品质、国际范与权力象征的完整体现",
+        "融合高级灰与米色的沉着权力搭配，展现稳定理性、可靠专业、商务形象与深层信任感",
+        "运用深海蓝为主，配合珍珠白与香槟金的高光强调，展现深度力量、专业权威与高级品质",
+        "采用黑白灰的经典商务权力组合，展现纯净专业、极简现代、理性权力与无可置疑的商务特征",
+        "融合棕色系与蓝色系的传统商务搭配，展现稳健可靠、经典气质、历史沉淀与持久品质",
+        "运用铜色金属感与深空蓝的权力融合，展现传统积淀与现代创新、稳定与发展的完美结合",
+        "采用冷色系的单一理性调性搭配，展现理性冷静、专业权威、坚定决策的商务气质",
+        "融合暖色系的适度融入，平衡商务的冷硬权力与人文的温暖、理性与情感的完美结合",
+        "运用品牌色的精准权力应用，展现企业的视觉识别、品牌一致性与市场地位的权威形象",
+        "采用多层次灰度的商务权力组合，展现视觉的层级、信息的优先级与商务的复杂度",
+        "融合金属色系的高级权力应用，展现质感品质、专业形象与国际范的商务气质",
+        "运用对比色的谨慎权力应用，强调重点同时保持商务的沉稳理性与权力气质",
+        "采用渐进色的流畅权力搭配，展现企业的持续发展、战略进步与演进的连贯性",
+        "融合单色主调的极简权力搭配，体现商务的克制理性、专业严谨与高级品质"
+      ],
+
+      materialsAndCrafts: [
+        "使用拉丝不锈钢框架与精密装饰的权力呈现，展现企业的精致品质、耐用权力、国际专业与高端品质的完整融合",
+        "采用仿铜金属与古铜色的传统搭配，展现企业的传统底蕴、历史沉淀、经典气质与长期稳定的权力象征",
+        "运用大理石纹板与精密框架的高级组合，展现高级品质、稳定可靠、经久不衰的企业品质与气质",
+        "融合烤漆玻璃与精密框架的现代权力，创造透明感、现代感与高级商务的完整体现与权力象征",
+        "采用实木贴皮与高级涂装的温暖搭配，营造温暖专业、可靠感、传统与现代融合的商务感与信任",
+        "运用皮革硬包与精密框架的高级质感，展现高级品质、质感强烈、专业形象与商务权威的权力感",
+        "融合亚克力水纹与隐藏光源的现代权力，创造现代高级、透光感与高端商务的完整视觉表现",
+        "采用拉丝古铜与艺术涂料的权力融合，展现传统底蕴与现代创新、稳定与发展的完美结合",
+        "运用艺术涂料与精细工艺的文化品质，展现企业的文化品味、艺术追求、设计修养与审美品质",
+        "融合高透光玻璃与框架系统的现代权力，创造透明感、现代感、高级感与商务专业的空间表现",
+        "采用金属铜边与复合板的精致权力，展现精致品质、高级感、专业形象与商务工艺品质",
+        "运用环保涂料与可持续材料的责任表现，体现企业的社会责任、环保理念、长期承诺与品质保证",
+        "融合防火板与金属装饰的安全权力，兼顾安全专业、美观品质与商务空间的专业应用",
+        "采用高反光镜面材料与框架的权力延伸，增强视觉的延伸感、高级感与商务权力的视觉强化",
+        "运用复合材料的精致权力组合，展现现代工业设计、高级品质与商务审美的完美结合",
+        "融合特殊纹理与高级涂装的品味强化，展现企业的独特品味、细节追求、设计品质与工艺精进",
+        "采用易清洁高级涂料的维护品质，确保长期的视觉美观、维护便利、商务标准与品质保证",
+        "运用定制化商务材料方案的个性权力，实现高度专业化、企业化、个性化的设计表现与品质保证",
+        "融合模块化框架系统的灵活权力，支持灵活配置、可拆装、内容更新与战略调整的动态表现",
+        "采用顶级复合材料方案的投资价值，展现企业的专业品质、设计品味、长期投资与持久价值"
+      ],
+
+      lightingDesigns: [
+        "采用精准聚焦照明的权力强调，强调企业标识与关键信息的绝对视觉焦点、权力中心与市场地位",
+        "运用冷白光的专业权威照明，强调企业的理性思考、精准决策、专业形象与商务权力的完整体现",
+        "融合隐藏式LED框架灯的线条强化，强调结构线条、品牌形态与高级商务感的精准专业表现",
+        "采用双向照明的权力对称强调，通过对称光线强化企业的平衡秩序、权力象征与商务权威",
+        "运用隐藏式光源的现代权力设计，保持空间的简洁严谨、高级感与当代商务审美的完整表现",
+        "融合反射光的巧妙权力应用，通过镜面材料增强光感、视觉延伸、权力象征与商务气质",
+        "采用分层照明的纵深权力营造，创造企业的空间感、视觉冲击、层级表现与专业商务感",
+        "运用防眩光照明的视觉保护权力，展现清晰内容、舒适感受、信息清晰与专业商务标准",
+        "融合冷色光的理性权力强调，营造专业冷静、理性思维、权力象征与商务信任感的完整表现",
+        "采用局部重点照明的战略强化，突出企业使命与核心价值的战略重点与权力位置",
+        "运用无影灯系统的均匀权力照明，确保细节清晰、品质呈现、信息完整与专业商务标准",
+        "融合金色暖光的高级权力搭配，营造高端权威、尊贵气质、高级品质与商务气质的完整体现",
+        "采用多角度照明的全方位权力展示，确保各视角的完整呈现、视觉均衡与商务表现力",
+        "运用色温可调照明的灵活权力应对，适应不同展示场景、商务需求与战略演进的灵活应对",
+        "融合照度分布的精确权力控制，优化各区域的视觉效果、信息清晰、品质呈现与视觉品质",
+        "采用渐进照明的权力气势营造，强化企业的上升势头、权威地位、领导力与市场地位的视觉表现",
+        "运用光与影的艺术权力对话，创造专业高级、权力象征、权威气质的商务光影美学",
+        "融合投影辅助照明的沉浸权力，创造沉浸式体验、权威展示、企业文化体验与商务传达",
+        "采用时间适应照明的动态权力展示，根据不同时段调整亮度与色温的动态商务展示与权力强化",
+        "运用温度与亮度的精确权力协调，强化企业的权威信任、专业形象与商务气质的完整表现"
+      ],
+
+      typography: [
+        "企业名称采用大气权力的商务字体，强调品牌的权威地位、专业形象与视觉焦点的绝对突出",
+        "企业理念用清晰精准的无衬线字体呈现，强调信息的清晰传达、逻辑的专业与战略的明确",
+        "标题与正文字号比例为6:1，形成强烈的视觉层级、信息的清晰优先级与权力象征",
+        "采用规范的字间距与行距调整，强调商务的专业细节、阅读的舒适与设计的理性",
+        "运用全大写字母的权力表达，强调企业的昂扬自信、绝对权力与商务的地位象征",
+        "融合竖排排列的国际商务范式，展现企业的全球视野、国际标准、跨国运营与国际专业",
+        "采用严格对齐的精确权力排版，突显企业的秩序感、管理规范、科学体系与商务理性",
+        "运用字重变化的权力等级表现，用粗细对比强调重点、组织信息的优先级与战略地位",
+        "融合专业配色的权力文字应用，用冷色文字强调商务的理性、权威与专业形象",
+        "采用左对齐的商务规范标准，展现信息的清晰专业、阅读的顺畅与视觉的秩序",
+        "运用数据与指标表示的量化权力，展现企业的量化成就、市场领导、财务实力与数据支撑",
+        "融合编号与列表的权力系统排版，强调商务信息的逻辑严谨、清晰完整与系统化",
+        "采用背景色块的权力分区强调，提升信息的可读性、视觉品质、权力象征与视觉冲击",
+        "运用下划线与框线的权力专业强调，突出重要企业信息、战略承诺与价值主张的权力",
+        "融合脚注与补充说明的权力专业做法，补充信息但保持主文的清晰简洁与专业表达",
+        "采用一致的字体系统权力应用，展现企业的品牌一致性、专业形象、设计品质与权力象征",
+        "运用适度留白的商务权力设计，确保视觉的舒适专业、品质感、权威气质与信息清晰",
+        "融合多级标题的清晰权力结构，组织信息的逻辑层级、战略清晰与内容的完整表达",
+        "采用右对齐的局部权力应用，展现设计的精准严谨、专业品质与商务的高级形象",
+        "运用全文统一的规范权力应用，展现企业的专业一致、权力象征、商务权威与品牌形象"
+      ]
+    };
+
+    // ===== 复制管理器 =====
+    const copyManager = {
+      async useClipboardAPI(text) {
+        try {
+          await navigator.clipboard.writeText(text);
+          return true;
+        } catch (err) {
+          console.warn('Clipboard API failed:', err);
+          return false;
+        }
+      },
+
+      useExecCommand(text) {
+        try {
+          const textarea = document.getElementById('copyBuffer');
+          textarea.value = text;
+          textarea.select();
+          textarea.setSelectionRange(0, text.length);
+          const success = document.execCommand('copy');
+          textarea.value = '';
+          return success;
+        } catch (err) {
+          console.warn('ExecCommand failed:', err);
+          return false;
+        }
+      },
+
+      showManualCopy(text) {
+        const textarea = document.getElementById('copyBuffer');
+        textarea.value = text;
+        textarea.select();
+        textarea.setSelectionRange(0, text.length);
+        
+        const selection = window.getSelection();
+        const range = document.createRange();
+        range.selectNodeContents(textarea);
+        selection.removeAllRanges();
+        selection.addRange(range);
+        
+        return true;
+      },
+
+      async copy(text) {
+        const apiSuccess = await this.useClipboardAPI(text);
+        if (apiSuccess) {
+          return { success: true, method: 'clipboard-api' };
+        }
+
+        const execSuccess = this.useExecCommand(text);
+        if (execSuccess) {
+          return { success: true, method: 'exec-command' };
+        }
+
+        this.showManualCopy(text);
+        return { success: false, method: 'manual', needsHelp: true };
+      }
+    };
+
+    // ===== 应用主程序 =====
+    const app = {
+      prompts: [],
+
+      validate() {
+        const industry = this.trim('industryInput');
+        const theme = this.trim('themeInput');
+        const content = this.trim('contentInput');
+
+        if (!industry) {
+          this.toast('请输入企业行业', 'error');
+          return false;
+        }
+        if (!theme) {
+          this.toast('请输入文化墙主题', 'error');
+          return false;
+        }
+        if (!content) {
+          this.toast('请输入内文内容', 'error');
+          return false;
+        }
+        return true;
+      },
+
+      generate() {
+        if (!this.validate()) return;
+
+        const btn = document.getElementById('generateBtn');
+        btn.disabled = true;
+        btn.innerHTML = '<span class="spinner"></span> 生成中...';
+
+        setTimeout(() => {
+          const industry = this.trim('industryInput');
+          const theme = this.trim('themeInput');
+          const content = this.trim('contentInput');
+
+          this.prompts = this.buildPrompts(industry, theme, content);
+          this.render();
+
+          btn.disabled = false;
+          btn.innerHTML = '<span>📊</span> 生成20组提示词';
+          document.getElementById('clearBtn').style.display = 'inline-flex';
+
+          this.toast('✓ 已成功生成20组专业级提示词');
+        }, 400);
+      },
+
+      buildPrompts(industry, theme, content) {
+        const prompts = [];
+
+        for (let i = 0; i < 20; i++) {
+          const layout = designConfigs.layoutStyles[i % designConfigs.layoutStyles.length];
+          const elements = designConfigs.businessElements[i % designConfigs.businessElements.length];
+          const color = designConfigs.colorPalettes[i % designConfigs.colorPalettes.length];
+          const materials = designConfigs.materialsAndCrafts[i % designConfigs.materialsAndCrafts.length];
+          const lighting = designConfigs.lightingDesigns[i % designConfigs.lightingDesigns.length];
+          const typography = designConfigs.typography[i % designConfigs.typography.length];
+
+          const prompt = `${industry}企业商务高端空间的绝对核心视觉焦点，${theme}商务正式风格企业文化墙设计，${layout}。商务元素与专业权力表现：${elements}。整体沉稳商务色彩体系采用${color}。材质选择与工艺应用：${materials}。灯光与照明环境设计：${lighting}。文字排版与视觉层级：${typography}。内文内容为：${content}。整体设计强调专业形象、企业实力、国际视野、严谨秩序、商务质感的完美融合与统一表现。设计融合商务正式美学与企业权力，展现沉稳庄重的品牌气质、大气专业的企业形象、深层信任感、国际专业的完整承诺与权力象征。方正规则的完整平面墙体，位于真实庄重的高端商务室内空间的核心视觉焦点（企业总部大堂、国际会议厅、高管接待区、商务走廊、金融机构、贵宾接待区等）。正视角平视拍摄，镜头与文化墙保持垂直平行关系，整面文化墙完整展示在画面中央，比例端正自然。所有文字为清晰可读的中文简体，字迹清晰无乱码，内容真实有效符合商务企业文化墙语境与专业形象标准。材质、色彩、灯光与版式高度统一协调，空间尺度与墙面比例协调合理，整体展现商务的沉稳有序、信息清晰专业、观感庄重大气、视觉平衡精准、信任感十足的专业商务承诺、权力象征与市场地位。文化墙正面完全展示。`;
+
+          prompts.push(prompt);
+        }
+
+        return prompts;
+      },
+
+      render() {
+        const wrap = document.getElementById('resultWrap');
+        wrap.innerHTML = '';
+
+        const header = document.createElement('div');
+        header.className = 'result-header';
+        header.innerHTML = `
+          <div class="result-title">
+            生成结果
+            <span class="result-count">${this.prompts.length} 组提示词</span>
+          </div>
+        `;
+        wrap.appendChild(header);
+
+        const grid = document.createElement('div');
+        grid.className = 'result-grid';
+
+        this.prompts.forEach((prompt, idx) => {
+          const item = document.createElement('div');
+          item.className = 'result-item';
+          item.dataset.index = idx;
+
+          item.innerHTML = `
+            <div class="result-number">
+              提示词 ${idx + 1}
+            </div>
+            <div class="result-text">${this.escape(prompt)}</div>
+            <div class="result-actions">
+              <button class="btn-copy" onclick="app.copySingle(${idx})">复制</button>
+              <button class="btn-delete" onclick="app.delete(${idx})">删除</button>
+            </div>
+          `;
+
+          grid.appendChild(item);
+        });
+
+        wrap.appendChild(grid);
+
+        const batch = document.createElement('div');
+        batch.className = 'batch-actions';
+        batch.innerHTML = `
+          <button class="btn-batch" onclick="app.copyAll()">复制全部20组</button>
+          <button class="btn-batch" onclick="app.exportTxt()">导出为文本</button>
+          <button class="btn-batch" onclick="app.clearResults()">清空结果</button>
+        `;
+        wrap.appendChild(batch);
+      },
+
+      async copySingle(idx) {
+        const btns = document.querySelectorAll('.btn-copy');
+        const btn = btns[idx];
+        btn.disabled = true;
+        
+        const result = await copyManager.copy(this.prompts[idx]);
+        
+        if (result.success) {
+          btn.classList.add('copied');
+          btn.textContent = '已复制';
+          this.toast('✓ 复制成功');
+          
+          setTimeout(() => {
+            btn.classList.remove('copied');
+            btn.innerHTML = '复制';
+            btn.disabled = false;
+          }, 2000);
+        } else if (result.needsHelp) {
+          this.toast('✓ 文本已选中，按 Ctrl+C 复制', 'warning');
+          btn.innerHTML = '已选中';
+          btn.disabled = false;
+          
+          setTimeout(() => {
+            btn.innerHTML = '复制';
+          }, 3000);
+        } else {
+          this.toast('复制失败，请使用导出功能', 'error');
+          btn.disabled = false;
+        }
+      },
+
+      async copyAll() {
+        const text = this.prompts.map((p, i) => `【提示词${i + 1}】\n${p}`).join('\n\n');
+        const result = await copyManager.copy(text);
+        
+        if (result.success) {
+          this.toast('✓ 已复制全部20组提示词');
+        } else if (result.needsHelp) {
+          this.toast('✓ 文本已选中，按 Ctrl+C 复制全部', 'warning');
+        } else {
+          this.toast('复制失败，请使用导出功能', 'error');
+        }
+      },
+
+      exportTxt() {
+        const text = this.prompts.map((p, i) => `【提示词${i + 1}】\n${p}\n`).join('\n');
+        const blob = new Blob([text], { type: 'text/plain;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `商务正式风格文化墙提示词_${Date.now()}.txt`;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+        this.toast('✓ 文件已下载');
+      },
+
+      delete(idx) {
+        this.prompts.splice(idx, 1);
+        this.render();
+        this.toast('已删除该提示词');
+      },
+
+      clearResults() {
+        if (confirm('确认要清空所有结果吗？')) {
+          this.prompts = [];
+          document.getElementById('resultWrap').innerHTML = '';
+          this.toast('已清空所有结果');
+        }
+      },
+
+      clear() {
+        document.getElementById('industryInput').value = '';
+        document.getElementById('themeInput').value = '';
+        document.getElementById('contentInput').value = '';
+        document.getElementById('charCount').textContent = '0';
+        document.getElementById('clearBtn').style.display = 'none';
+        this.prompts = [];
+        document.getElementById('resultWrap').innerHTML = '';
+      },
+
+      trim(id) {
+        return document.getElementById(id).value.trim().replace(/\s+/g, ' ');
+      },
+
+      escape(text) {
+        const div = document.createElement('div');
+        div.textContent = text;
+        return div.innerHTML;
+      },
+
+      toast(msg, type = 'success') {
+        const toast = document.createElement('div');
+        toast.className = `toast ${type === 'error' ? 'error' : type === 'warning' ? 'warning' : ''}`;
+        toast.textContent = msg;
+        document.body.appendChild(toast);
+
+        setTimeout(() => {
+          toast.classList.add('hide');
+          setTimeout(() => document.body.removeChild(toast), 300);
+        }, 3000);
+      }
+    };
+
+    document.getElementById('contentInput').addEventListener('input', (e) => {
+      document.getElementById('charCount').textContent = e.target.value.length;
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.ctrlKey && e.key === 'Enter') app.generate();
+    });
+  </script>
+</body>
+</html>
